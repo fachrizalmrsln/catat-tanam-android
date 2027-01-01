@@ -57,7 +57,7 @@ Known gaps in the app:
 
 ## Architecture
 
-One activity, two screens, one view model, one file of data code. No dependency injection library, no database, no network.
+One activity, two screens, one view model and one file of data code. It uses no dependency injection library, database or network.
 
 ```mermaid
 flowchart TD
@@ -127,7 +127,7 @@ Two keys (`Main`, `AddPlant`) on a Navigation 3 back stack. Both transitions che
 | `plants` | String | one line per plant: `id<TAB>everyDays<TAB>lastWatered<TAB>name` |
 | `last_days` | Int | the interval chosen last time, used as the default for the next plant |
 
-The name is last so it may contain any character except tab and new line, which `cleanName` turns into spaces. A line that does not parse is skipped, not a crash. `android:allowBackup="true"`: Android's automatic backup may copy the data to the user's Google account, as agreed in the plan. Nothing else leaves the phone; the app asks for no permission.
+The name is last so it may contain any character except tab and new line, which `cleanName` turns into spaces. A line that does not parse is skipped. `android:allowBackup="true"`: Android's automatic backup may copy the data to the user's Google account, as agreed in the plan. Nothing else leaves the phone; the app asks for no permission.
 
 ## Code, file by file
 
@@ -141,7 +141,7 @@ The name is last so it may contain any character except tab and new line, which 
 | `data/Plant.kt` | 18 | `Plant(id, name, everyDays, lastWatered)`; `encodePlants` and `decodePlants` (text format above); `cleanName`; `parseDays` (accepts 1 to 365). Pure Kotlin, no Android imports. |
 | `ui/PlantViewModel.kt` | 34 | Holds `plants` (newest first), `lastDays` and `justAdded`. `add` creates the plant with the next id and today's time as last watered; `undo` removes it. Both call `save`. |
 | `ui/PlantListScreen.kt` | 98 | The list (cards with a leaf icon, name, "Siram tiap N hari"), the empty state (icon, one sentence, the add button), and the add button pinned at the bottom. Content is capped at 600 dp wide for tablets. New rows animate in (`animateItem`). |
-| `ui/AddPlantScreen.kt` | 157 | The form. Name field focused on open with the keyboard up; interval chips 1, 2, 3, 7 and "Lainnya" (other), which reveals a number field that takes focus. The selected chip has a check mark, not only colour. Both fields are single-line and their keyboard button submits. Errors appear under the field and focus moves to it. |
+| `ui/AddPlantScreen.kt` | 157 | The form. Name field focused on open with the keyboard up; interval chips 1, 2, 3, 7 and "Lainnya" (other), which reveals a number field that takes focus. The selected chip has a check mark as well as its colour. Both fields are single-line and their keyboard button submits. Errors appear under the field and focus moves to it. |
 | `ui/theme/Color.kt` | 39 | Full light and dark Material 3 colour schemes built from one leaf green, `#2E6B3F`. No dynamic colour: the chosen colour wins. |
 | `ui/theme/Theme.kt` | 21 | `CatatTanamTheme`: picks the scheme from the system setting; one 12 dp corner for every shape. |
 | `ui/theme/Type.kt` | 11 | The system font; plant names (`titleLarge`) made semi-bold so they are the first thing read. |
@@ -160,13 +160,13 @@ Resources: `res/values/strings.xml` holds every text (plurals for "N hari"); fou
 
 | Decision | Reason |
 |---|---|
-| One main colour, one corner size, spacing in multiples of 8 | The skill's quality bar: an identity of its own, not the template's |
-| A new plant counts as watered today | No date field; one thing less to fill in |
-| Interval as chips, the last choice preselected | One tap in place of typing; defaults do the work |
-| "Saved" with Undo, no "Are you sure?" | Undo is faster than a confirmation for something reversible |
-| Chip borders use `outline`, not the default `outlineVariant` | The default measured 1.62:1 against the background; `outline` is 4.27:1 (light) and 5.84:1 (dark) |
+| One main colour, one corner size, spacing in multiples of 8 | The skill's quality bar asks for an identity of its own |
+| A new plant counts as watered today | One field less to fill in |
+| Interval as chips, the last choice preselected | One tap in place of typing |
+| "Saved" with Undo | Undo is faster than a confirmation for something reversible |
+| Chip borders use `outline` in place of the default `outlineVariant` | The default measured 1.62:1 against the background; `outline` is 4.27:1 (light) and 5.84:1 (dark) |
 | The save button scrolls with the form | Pinned at the bottom it hid the fields when the phone was rotated |
-| `SharedPreferences`, not Room | Two fields and a short list; upgrade path noted in the code |
+| `SharedPreferences` for storage | Two fields and a short list. The code notes when to move to Room |
 
 ## Build and run
 
