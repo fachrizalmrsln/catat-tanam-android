@@ -2,7 +2,7 @@
 
 A small Android app for people who forget to water their plants: write down each plant and how often it needs water.
 
-**This app was written entirely by an AI coding agent that followed the [app-from-zero](https://github.com/fachrizalmrsln/app-from-zero) skill (version 1.0.0), starting from an empty folder.** No line of code was typed by a person. It is published as it came out, as evidence of what the skill produces.
+**This app was written entirely by an AI coding agent that followed the [app-from-zero](https://github.com/fachrizalmrsln/app-from-zero) skill (version 1.0.0), starting from an empty folder.** It is published as it came out.
 
 **Status: in progress.** Feature 1 of 2 is built. This repository is updated as the work goes on.
 
