@@ -1,3 +1,21 @@
 <resources>
     <string name="app_name">Catat Tanam</string>
+    <string name="add_plant">Tambah tanaman</string>
+    <string name="empty_list">Tanamanmu akan muncul di sini.</string>
+    <string name="back">Kembali</string>
+    <string name="plant_name">Nama tanaman</string>
+    <string name="name_error">Tulis nama tanamannya dulu.</string>
+    <string name="water_how_often">Siram setiap</string>
+    <string name="other">Lainnya</string>
+    <string name="every_how_many_days">Berapa hari sekali?</string>
+    <string name="days_error">Isi angka 1 sampai 365.</string>
+    <string name="save_plant">Simpan tanaman</string>
+    <string name="saved">Tanaman disimpan</string>
+    <string name="undo">Urungkan</string>
+    <plurals name="days">
+        <item quantity="other">%d hari</item>
+    </plurals>
+    <plurals name="water_every">
+        <item quantity="other">Siram tiap %d hari</item>
+    </plurals>
 </resources>
